@@ -1,11 +1,28 @@
 # nonpareil-flake
 
-Nix flake for [Nonpareil](https://github.com/lmrodriguezr/nonpareil), which
-estimates how much of a metagenome your sequencing has covered.
+A Nix flake for [Nonpareil](https://nonpareil.readthedocs.io). Give it the reads
+from a metagenome and it tells you how much of the diversity in the sample you
+have covered, and how much more sequencing you would need.
+
+<p align="center">
+  <img src=".github/assets/coverage-curves.svg" width="640"
+       alt="Coverage curves for three samples. Human gut is 81% covered and reaches 95% with 8 times the data. Lake Lanier is 68% covered and needs 18 times the data. Iowa soil is 56% covered and needs 45 times the data.">
+</p>
+
+These are the three example datasets that come with Nonpareil.
+
+## Run it
+
+You need [Nix](https://nixos.org/download/) with flakes enabled.
 
 ```sh
-nix run github:jakob1379/nonpareil-flake -- -s reads.fastq -T kmer -f fastq -b output
+nix shell github:jakob1379/nonpareil-flake
+nonpareil -s reads.fastq -T kmer -f fastq -b sample
+NonpareilCurves.R --pdf=sample.pdf --tsv=sample.tsv sample.npo
 ```
+
+`sample.pdf` is the plot. In `sample.tsv`, `C` is your coverage now and `LRstar`
+is how many bases you need to reach 95%.
 
 ## Use it in a devshell
 
