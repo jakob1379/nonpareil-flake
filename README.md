@@ -15,7 +15,7 @@ These are the three example datasets that come with Nonpareil.
 
 You need [Nix](https://nixos.org/download/) with flakes enabled.
 
-```sh
+```nix
 nix shell github:jakob1379/nonpareil-flake
 nonpareil -s reads.fastq -T kmer -f fastq -b sample
 NonpareilCurves.R --pdf=sample.pdf --tsv=sample.tsv sample.npo
